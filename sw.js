@@ -1,4 +1,4 @@
-const CACHE_NAME = "advent-gewinnspielzentrale-v5-layoutfix";
+const CACHE_NAME = "advent-gewinnspielzentrale-v4";
 const APP_SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./discoveries.json"];
 self.addEventListener("install", event => {
  event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
