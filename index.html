@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d32"><meta name="description" content="Deine persönliche Advents-Gewinnspielzentrale 2026."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>Advents-Gewinnspielzentrale 2026</title>
+<style>
+:root{--g:#173d32;--g2:#28634d;--gold:#e4c477;--bg:#f7f6f0;--card:#fff;--ink:#202820;--muted:#6d786f;--line:#e4e6df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:radial-gradient(circle at 85% 10%,#47785b 0,transparent 36%),linear-gradient(135deg,#102f27,#285b43);color:#fff;padding:26px 17px 23px}
+.wrap{max-width:780px;margin:auto}.eyebrow{font-size:.73rem;letter-spacing:.14em;text-transform:uppercase;color:#f1d99c;font-weight:800}
+h1{font-size:clamp(1.7rem,6vw,2.5rem);line-height:1.12;margin:7px 0}header p{margin:8px 0 0;color:#e1ebe4}
+main{padding:16px 13px 40px}.hero{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin-top:-3px;box-shadow:0 6px 20px #173d3210}
+.stats{display:flex;justify-content:space-between;gap:12px;align-items:center}.big{font-size:1.3rem;font-weight:800;color:var(--g)}.muted{color:var(--muted);font-size:.82rem}
+.track{height:9px;border-radius:20px;background:#edf0ea;overflow:hidden;margin:10px 0 5px}.bar{height:100%;width:0;background:var(--g2);border-radius:20px;transition:width .2s}
+.tools{display:flex;gap:8px;margin:14px 0 10px}.tools input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+button,.chip{font:inherit;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:9px 11px;cursor:pointer}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}.chip{white-space:nowrap;font-size:.82rem}.chip.active{background:var(--g);border-color:var(--g);color:#fff}
+h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.item.visited{background:#f0f5f0;border-color:#cdddcf}.item.joined{border-color:#b7d4be}
+.maincheck{width:26px;height:26px;border:2px solid #bac5bb;border-radius:50%;display:grid;place-items:center;flex:none;color:white;font-weight:800;cursor:pointer}
+.visited .maincheck{background:var(--g2);border-color:var(--g2)}
+.info{min-width:0;flex:1}.name{font-weight:780}.kind{font-size:.81rem;color:var(--muted);margin-top:2px}.note{font-size:.76rem;color:#7a817b;margin-top:3px}
+.actions{display:flex;align-items:center;gap:6px;flex:none}.open{background:var(--g2);color:white;text-decoration:none;padding:9px 10px;border-radius:10px;font-size:.84rem;font-weight:700}
+.star{font-size:1.2rem;padding:5px 7px;border:0;background:transparent;color:#9b8a55}.star.on{color:#c28a12}
+.join{font-size:.72rem;padding:6px 7px;background:#f7f8f5}
+.item.joined .join{background:#e2efe4;color:#24563c;border-color:#c6ddca}
+.toolsrow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 1px}.smallbtn{font-size:.78rem;padding:7px 9px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:20px}
+.panel h2{margin:0 0 7px}.directory{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.directory a{color:var(--g2);font-weight:700}
+.daygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.day{padding:9px 2px;text-align:center;border-radius:9px;background:#f1f2ec;border:1px solid var(--line);font-size:.8rem}.day.today{background:#f5ebd0;border-color:#d6b76b;font-weight:800}.day.past{opacity:.6}
+.foot{font-size:.78rem;color:var(--muted);margin:17px 3px}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:0 15px 25px}
+@media(min-width:600px){main{padding-top:22px}.item{padding:13px 15px}.daygrid{grid-template-columns:repeat(12,1fr)}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="eyebrow">Deine tägliche Gewinnspielrunde</div><h1>🎄 Advents-Gewinnspielzentrale</h1><p>Türchen öffnen · mitmachen · Häkchen setzen · Daumen drücken 🍀</p></div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="stats"><div><div style="font-weight:800">Dein Fortschritt</div><div class="muted" id="subcount">0 besucht · 0 Teilnahmen</div></div><div class="big" id="percent">0 %</div></div>
+ <div class="track"><div class="bar" id="bar"></div></div>
+ <div class="stats"><span class="muted" id="counter">0 von 15 Kalendern besucht</span><button class="smallbtn" id="reset">Zurücksetzen</button></div>
+ <div class="daygrid" id="days" aria-label="Adventstage"></div>
+</section>
+<div class="tools"><input id="search" type="search" placeholder="Kalender suchen …" aria-label="Kalender suchen"><button id="favfilter" class="smallbtn">★ Favoriten</button></div>
+<div class="chips" id="chips"></div>
+<div class="toolsrow"><span class="muted">Tippe auf Öffnen – der Link startet in einem neuen Tab.</span><button id="openfilter" class="smallbtn">Offene anzeigen</button></div>
+<div id="list"></div>
+<section class="panel">
+ <h2>🔎 Noch mehr entdecken</h2>
+ <div class="muted">Sammelseiten zum Stöbern – dort bitte jeden Veranstalter und die Teilnahmebedingungen einzeln prüfen.</div>
+ <div class="directory"><div><b>Gewinnspielchecker</b><div class="muted">Mit Daten-Ampel und Hinweisen zur Datennutzung</div></div><a target="_blank" rel="noopener" href="https://gewinnspielchecker.de/adventskalender-gewinnspiele/">Öffnen ↗</a></div>
+ <div class="directory"><div><b>GiveOwl</b><div class="muted">Viele Adventsaktionen, nach Land sortiert</div></div><a target="_blank" rel="noopener" href="https://giveowl.com/c/de/adventskalender/">Öffnen ↗</a></div>
+ <div class="directory"><div><b>12Gewinn</b><div class="muted">Große Gewinnspiel-Sammlung – stärker auf Masse ausgelegt</div></div><a target="_blank" rel="noopener" href="https://www.12gewinn.de/adventskalender-gewinnspiele">Öffnen ↗</a></div>
+</section>
+<p class="foot">Hinweis: „Besucht“ wird automatisch gesetzt, sobald du einen Kalender öffnest. „Teilgenommen“ kannst du separat abhaken, wenn du das Formular wirklich abgeschickt hast. Sterne markieren deine Favoriten. Alles wird lokal in diesem Browser gespeichert; beim Löschen der Browserdaten kann der Fortschritt verloren gehen. Teilnahmebedingungen und Datenschutz bitte vor jeder Teilnahme prüfen. Sky Extra ist ein Kundenbereich mit wechselnden Aktionen, kein täglicher Adventskalender.</p>
+</main><footer>Viel Glück und eine schöne Adventszeit! ✨</footer>
+<script>
+const entries = [{"name":"t-online","category":"Reisen & Technik","kind":"Quiz · Technik, Reisen und Sachpreise","url":"https://www.t-online.de/spiele/online-adventskalender/id_101395860/adventskalender-gewinnspiel-2026-jetzt-kostenlos-online-registrieren.html","note":"Tagesquiz und Hauptpreis"},{"name":"connect","category":"Reisen & Technik","kind":"Quiz · Technik und Kreuzfahrt","url":"https://spiele.connect.de/","note":"Technikpreise und Kreuzfahrt"},{"name":"FOCUS Online","category":"Reisen & Technik","kind":"Quiz · Geld, Reisen und Technik","url":"https://games.focus.de/adventskalender/","note":"Hauptpreis und Tagespreise"},{"name":"Süddeutsche Zeitung","category":"Reisen & Technik","kind":"Quiz · 3 Fragen täglich","url":"https://adventskalender.sueddeutsche.de/","note":"Tagespreise und Hauptpreis"},{"name":"Kaufland","category":"Händler & Alltag","kind":"Formular · Auto, Reisen und Technik","url":"https://filiale.kaufland.de/highlights/adventskalender.html","note":"Kaufland Card optional"},{"name":"dm","category":"Händler & Alltag","kind":"Türchen · Gutscheine und Produktpakete","url":"https://www.dm.de/neu/gewinnspiele/online-adventskalender/","note":"Täglich Sachpreise und Coupon"},{"name":"Rossmann","category":"Händler & Alltag","kind":"App · Technik und Sachpreise","url":"https://www.rossmann.de/de/k/aktionen/app-adventskalender","note":"Teilnahme in der App"},{"name":"Müller","category":"Händler & Alltag","kind":"Rätsel · Spielzeug und Games","url":"https://www.mueller.de/aktuelles/gewinnspiele/spielwaren-adventskalender/","note":"Tägliche Rätsel"},{"name":"Netto APPventskalender","category":"Händler & Alltag","kind":"App · Technik, Haushalt, Reisen","url":"https://www.netto-online.de/ueber-netto/adventskalender-2026.chtm","note":"Netto plus App erforderlich"},{"name":"toom","category":"Haus & Technik","kind":"Türchen · Bosch, Ryobi, Anker, Einhell","url":"https://toom.de/angebote-aktionen/adventskalender/","note":"Markenpreise aus dem Baumarkt"},{"name":"CASIO","category":"Haus & Technik","kind":"Formular · Uhren und Technik","url":"https://www.casio.com/de/advent-calendar/","note":"Aktuelle Bedingungen prüfen"},{"name":"HiPP","category":"Familie & Freizeit","kind":"Quiz · Familienpreise","url":"https://aktionen.hipp.de/hipp-adventskalender","note":"Datenschutz/Partnerhinweise beachten"},{"name":"AIDA","category":"Reisen & Technik","kind":"Türchen · Reisegutscheine","url":"https://aida.de/buchung/aktionen/adventskalender","note":"Reisegewinne"},{"name":"Aral","category":"Familie & Freizeit","kind":"Kundenkonto · Tagesgewinne","url":"https://mein.aral.de/adventskalender","note":"Aral-Konto erforderlich"},{"name":"Sky Extra","category":"Kunden-Extras","kind":"Sky-Kundenbereich · wechselnde Aktionen","url":"https://www.sky.de/sky-extra","note":"Kein klassischer täglicher Adventskalender"},{"name":"COMPUTER BILD","category":"Technik & Elektronik","kind":"Tagesfrage · Smart Home, Sound, Powerstations","url":"https://www.computerbild.de/adventskalender/","note":"Über 10.000 € Technikpreise; verpasste Türchen bis 01.01. nachholbar"},{"name":"BILD Adventskalender","category":"Technik & Elektronik","kind":"Quiz · Technik, Gaming, Haushalt und Reisen","url":"https://spiele.bild.de/adventskalender/","note":"Nintendo Switch 2, Smart-TV, ECOVACS, Reise- und Tankgutscheine; Extra-Lose optional"},{"name":"Zaphira Games","category":"Technik & Elektronik","kind":"Tägliches Türchen · Technik, Haushalt und Reisen","url":"https://zaphira.games/adventskalender/","note":"Hauptgewinn 5.000 €; u. a. Nintendo, iRobot, JBL und Reiseauszeit"},{"name":"Gamers.plus","category":"Gaming & Konsolen","kind":"Tägliches Formular · Gaming- und Technik-Sachpreise","url":"https://gamers.plus/","note":"Kostenlos, kein Kauf, kein Newsletter laut geprüften Bedingungen; Tagespreise auf der Veranstalterseite"},{"name":"ingame Adventskalender","category":"Gaming & Konsolen","kind":"Tägliche Quizfrage · Switch 2, PS5, Xbox, PC und Zubehör","url":"https://adventskalender.mmtz.de/calendar2/web/calendar/126?calendarid=126","note":"Täglich bis 23:59 Uhr teilnehmen; Tag 1: LEGO Harry Potter Bücherstütze"},{"name":"Game2Gether Hardware-Kalender","category":"Technik & Elektronik","kind":"Tägliches Gewinnformular · Gaming-Hardware und Technik","url":"https://game2gether.de/2026/12/hardware-adventskalender-2026-tag-1/","note":"Tag 1: Yamaha Gaming-Audiobundle; Teilnahme rückwirkend bis 06.01.2027"},{"name":"Hardware-Journal","category":"Technik & Elektronik","kind":"Tägliches Formular · PC-Hardware und Gaming","url":"https://www.hardware-journal.de/adventskalender-2026","note":"Community-Account erforderlich; Newsletter-Zustimmung ist laut Bedingungen mit dem Account verbunden"}];
+const KEY="advent2026-hub-v2";
+let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
+let category="Alle",onlyOpen=false,onlyFav=false;
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+function rowState(name){return state[name]||{}}
+function update(){
+ const visited=entries.filter(x=>rowState(x.name).visited).length,joined=entries.filter(x=>rowState(x.name).joined).length,p=Math.round(visited/entries.length*100);
+ $("counter").textContent=`${visited} von ${entries.length} Kalendern besucht`;
+ $("subcount").textContent=`${visited} besucht · ${joined} Teilnahmen`;
+ $("percent").textContent=p+" %";$("bar").style.width=p+"%";
+}
+function renderDays(){
+ const now=new Date(),month=now.getMonth(),today=now.getDate();
+ $("days").innerHTML="";
+ for(let d=1;d<=24;d++){let b=document.createElement("div");b.className="day"+(month===11&&today===d?" today":"")+(month===11&&d<today?" past":"");b.textContent=d;b.title="Adventstag "+d;$("days").appendChild(b)}
+}
+function renderChips(){
+ const cats=["Alle",...new Set(entries.map(x=>x.category))];$("chips").innerHTML="";
+ cats.forEach(c=>{let b=document.createElement("button");b.className="chip"+(category===c?" active":"");b.textContent=c;b.onclick=()=>{category=c;renderChips();renderList()};$("chips").appendChild(b)})
+}
+function renderList(){
+ const q=$("search").value.toLocaleLowerCase("de");$("list").innerHTML="";
+ const groups=[...new Set(entries.map(x=>x.category))];
+ groups.forEach(g=>{
+  if(category!=="Alle"&&category!==g)return;
+  const items=entries.filter(x=>x.category===g&&(!onlyOpen||!rowState(x.name).visited)&&(!onlyFav||rowState(x.name).fav)&&(!q||(x.name+" "+x.kind+" "+x.note).toLocaleLowerCase("de").includes(q)));
+  if(!items.length)return;
+  let h=document.createElement("h2");h.textContent=g;$("list").appendChild(h);
+  items.forEach(item=>{
+   const s=rowState(item.name),card=document.createElement("article");card.className="item"+(s.visited?" visited":"")+(s.joined?" joined":"");
+   const check=document.createElement("button");check.className="maincheck";check.textContent=s.visited?"✓":"";check.title="Besucht umschalten";check.onclick=()=>{s.visited=!s.visited;state[item.name]=s;save();renderList();update()};
+   const info=document.createElement("div");info.className="info";
+   const name=document.createElement("div");name.className="name";name.textContent=item.name;
+   const kind=document.createElement("div");kind.className="kind";kind.textContent=item.kind;
+   const note=document.createElement("div");note.className="note";note.textContent=item.note;
+   info.append(name,kind,note);
+   const actions=document.createElement("div");actions.className="actions";
+   const fav=document.createElement("button");fav.className="star"+(s.fav?" on":"");fav.textContent=s.fav?"★":"☆";fav.title="Favorit markieren";fav.onclick=()=>{s.fav=!s.fav;state[item.name]=s;save();renderList()};
+   const join=document.createElement("button");join.className="join";join.textContent=s.joined?"✓ Dabei":"Teilgenommen";join.title="Teilnahme bestätigt umschalten";join.onclick=()=>{s.joined=!s.joined;state[item.name]=s;save();renderList();update()};
+   const a=document.createElement("a");a.className="open";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=s.visited?"Erneut öffnen ↗":"Öffnen ↗";a.onclick=()=>{s.visited=true;state[item.name]=s;save();setTimeout(()=>{update();renderList()},0)};
+   actions.append(fav,join,a);card.append(check,info,actions);$("list").appendChild(card);
+  });
+ });
+ if(!$("list").children.length){let p=document.createElement("p");p.className="foot";p.textContent="Keine passenden Kalender gefunden."; $("list").appendChild(p)}
+}
+$("search").addEventListener("input",renderList);
+$("favfilter").onclick=()=>{onlyFav=!onlyFav;$("favfilter").textContent=onlyFav?"★ Alle anzeigen":"★ Favoriten";renderList()};
+$("openfilter").onclick=()=>{onlyOpen=!onlyOpen;$("openfilter").textContent=onlyOpen?"Alle anzeigen":"Offene anzeigen";renderList()};
+$("reset").onclick=()=>{if(confirm("Alle Häkchen und Favoriten zurücksetzen?")){state={};save();renderList();update()}};
+renderDays();renderChips();renderList();update();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
+</script></body></html>
