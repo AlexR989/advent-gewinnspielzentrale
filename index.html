@@ -16,12 +16,12 @@ main{padding:16px 13px 40px}.hero{background:#fff;border:1px solid var(--line);b
 button,.chip{font:inherit;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);padding:9px 11px;cursor:pointer}
 .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}.chip{white-space:nowrap;font-size:.82rem}.chip.active{background:var(--g);border-color:var(--g);color:#fff}
 h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
-.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;column-gap:10px;row-gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
 .item.visited{background:#f0f5f0;border-color:#cdddcf}.item.joined{border-color:#b7d4be}
-.maincheck{width:26px;height:26px;border:2px solid #bac5bb;border-radius:50%;display:grid;place-items:center;flex:none;color:white;font-weight:800;cursor:pointer}
+.maincheck{grid-column:1;grid-row:1 / span 2;align-self:center;width:26px;height:26px;border:2px solid #bac5bb;border-radius:50%;display:grid;place-items:center;flex:none;color:white;font-weight:800;cursor:pointer}
 .visited .maincheck{background:var(--g2);border-color:var(--g2)}
-.info{min-width:0;flex:1}.name{font-weight:780}.kind{font-size:.81rem;color:var(--muted);margin-top:2px}.note{font-size:.76rem;color:#7a817b;margin-top:3px}
-.actions{display:flex;align-items:center;gap:6px;flex:none}.open{background:var(--g2);color:white;text-decoration:none;padding:9px 10px;border-radius:10px;font-size:.84rem;font-weight:700}
+.info{grid-column:2;min-width:0;width:100%;overflow-wrap:anywhere;word-break:normal}.name{font-weight:780;overflow-wrap:anywhere}.kind{font-size:.81rem;color:var(--muted);margin-top:2px}.note{font-size:.76rem;color:#7a817b;margin-top:3px}
+.actions{grid-column:2;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;width:100%}.actions>*{min-width:0}.actions .open{margin-left:auto;text-align:center}.open{background:var(--g2);color:white;text-decoration:none;padding:9px 10px;border-radius:10px;font-size:.84rem;font-weight:700}
 .star{font-size:1.2rem;padding:5px 7px;border:0;background:transparent;color:#9b8a55}.star.on{color:#c28a12}
 .join{font-size:.72rem;padding:6px 7px;background:#f7f8f5}
 .item.joined .join{background:#e2efe4;color:#24563c;border-color:#c6ddca}
@@ -31,7 +31,7 @@ h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
 .daygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.day{padding:9px 2px;text-align:center;border-radius:9px;background:#f1f2ec;border:1px solid var(--line);font-size:.8rem}.day.today{background:#f5ebd0;border-color:#d6b76b;font-weight:800}.day.past{opacity:.6}
 .foot{font-size:.78rem;color:var(--muted);margin:17px 3px}
 .tabs{display:flex;gap:8px;margin:16px 0 8px}.tab{flex:1;font-weight:750}.tab.active{background:var(--g);border-color:var(--g);color:#fff}.tag{display:inline-block;font-size:.68rem;font-weight:750;border-radius:20px;padding:3px 7px;background:#edf2eb;color:#315b3d;margin:4px 4px 0 0}.tag.warn{background:#fff1d7;color:#805500}.tag.info{background:#e8eef8;color:#31527c}.discover-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}.discover-card h3{margin:0 0 4px;font-size:1rem;color:var(--g)}.discover-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.formgrid{display:grid;grid-template-columns:1fr;gap:8px}.formgrid input,.formgrid select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.formgrid label{font-size:.8rem;color:var(--muted);font-weight:650}.statusline{font-size:.78rem;color:var(--muted);margin-top:7px}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:0 15px 25px}
-@media(min-width:600px){main{padding-top:22px}.item{padding:13px 15px}.daygrid{grid-template-columns:repeat(12,1fr)}}
+@media(min-width:600px){main{padding-top:22px}.item{padding:13px 15px;grid-template-columns:26px minmax(0,1fr)}.actions{flex-wrap:nowrap;width:auto}.actions .open{margin-left:0}.daygrid{grid-template-columns:repeat(12,1fr)}}
 </style></head>
 <body>
 <header><div class="wrap"><div class="eyebrow">Deine tägliche Gewinnspielrunde</div><h1>🎄 Advents-Gewinnspielzentrale</h1><p>Türchen öffnen · mitmachen · Häkchen setzen · Daumen drücken 🍀</p></div></header>
