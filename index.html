@@ -27,9 +27,10 @@ h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
 .item.joined .join{background:#e2efe4;color:#24563c;border-color:#c6ddca}
 .toolsrow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 1px}.smallbtn{font-size:.78rem;padding:7px 9px}
 .panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:20px}
-.panel h2{margin:0 0 7px}.directory{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.directory a{color:var(--g2);font-weight:700}
+.panel h2{margin:0 0 7px}.manage-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.hidden-list{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.hidden-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.hidden-row:last-child{border-bottom:0}.hidebtn{font-size:.72rem;padding:6px 7px;background:#f7f8f5}.directory{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.directory a{color:var(--g2);font-weight:700}
 .daygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.day{padding:9px 2px;text-align:center;border-radius:9px;background:#f1f2ec;border:1px solid var(--line);font-size:.8rem}.day.today{background:#f5ebd0;border-color:#d6b76b;font-weight:800}.day.past{opacity:.6}
-.foot{font-size:.78rem;color:var(--muted);margin:17px 3px}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:0 15px 25px}
+.foot{font-size:.78rem;color:var(--muted);margin:17px 3px}
+.tabs{display:flex;gap:8px;margin:16px 0 8px}.tab{flex:1;font-weight:750}.tab.active{background:var(--g);border-color:var(--g);color:#fff}.tag{display:inline-block;font-size:.68rem;font-weight:750;border-radius:20px;padding:3px 7px;background:#edf2eb;color:#315b3d;margin:4px 4px 0 0}.tag.warn{background:#fff1d7;color:#805500}.tag.info{background:#e8eef8;color:#31527c}.discover-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}.discover-card h3{margin:0 0 4px;font-size:1rem;color:var(--g)}.discover-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.formgrid{display:grid;grid-template-columns:1fr;gap:8px}.formgrid input,.formgrid select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.formgrid label{font-size:.8rem;color:var(--muted);font-weight:650}.statusline{font-size:.78rem;color:var(--muted);margin-top:7px}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:0 15px 25px}
 @media(min-width:600px){main{padding-top:22px}.item{padding:13px 15px}.daygrid{grid-template-columns:repeat(12,1fr)}}
 </style></head>
 <body>
@@ -41,10 +42,38 @@ h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
  <div class="stats"><span class="muted" id="counter">0 von 15 Kalendern besucht</span><button class="smallbtn" id="reset">Zurücksetzen</button></div>
  <div class="daygrid" id="days" aria-label="Adventstage"></div>
 </section>
-<div class="tools"><input id="search" type="search" placeholder="Kalender suchen …" aria-label="Kalender suchen"><button id="favfilter" class="smallbtn">★ Favoriten</button></div>
+<div class="tabs"><button id="myTab" class="tab active">Meine Kalender</button><button id="discoverTab" class="tab">Entdecken <span id="discoverBadge"></span></button></div>
+<section id="myView"><div class="tools"><input id="search" type="search" placeholder="Kalender suchen …" aria-label="Kalender suchen"><button id="favfilter" class="smallbtn">★ Favoriten</button></div>
 <div class="chips" id="chips"></div>
 <div class="toolsrow"><span class="muted">Tippe auf Öffnen – der Link startet in einem neuen Tab.</span><button id="openfilter" class="smallbtn">Offene anzeigen</button></div>
-<div id="list"></div>
+<div id="list"></div></section>
+<section id="discoverView" hidden><div class="panel" style="margin-top:8px"><h2>✨ Neue Kalender entdecken</h2><p class="muted" style="margin:0">Hier erscheinen Vorschläge aus der zentralen Liste. Du entscheidest, welche du übernehmen möchtest. Ignorierte Vorschläge kannst du über die Verwaltung wiederfinden.</p><div id="discoverStatus" class="statusline">Vorschläge werden geladen …</div></div><div id="discoverList"></div><div class="panel"><h2>Ignorierte Vorschläge</h2><button id="toggleIgnored" class="smallbtn">Ignorierte anzeigen</button><div id="ignoredList" hidden></div></div></section>
+<section class="panel" id="managePanel">
+ <div class="manage-head"><div><h2>⚙️ Kalender verwalten</h2><div class="muted" id="hiddenCount">0 ausgeblendet</div></div><button id="toggleHidden" class="smallbtn" aria-expanded="false">Ausgeblendete anzeigen</button></div>
+ <div id="hiddenList" class="hidden-list" hidden></div>
+</section>
+<section class="panel" id="addPanel">
+ <h2>➕ Eigenen Kalender hinzufügen</h2>
+ <p class="muted" style="margin:0 0 10px">Trage einen Kalender ein, den du selbst gefunden hast. Doppelte Namen oder Links werden erkannt.</p>
+ <form id="addForm" class="formgrid">
+  <label>Name<input id="newName" required maxlength="70" placeholder="z. B. Hersteller-Adventskalender"></label>
+  <label>Link<input id="newUrl" type="url" required placeholder="https://…"></label>
+  <label>Kategorie<select id="newCategory"><option>Technik & Elektronik</option><option>Gaming & Konsolen</option><option>Haushalt & Küche</option><option>Reisen & Freizeit</option><option>Familie & Spielzeug</option><option>Geld & Gutscheine</option><option>Händler & Alltag</option><option>Sonstiges</option></select></label>
+  <label>Teilnahme-Aufwand<select id="newEffort"><option value="Direkt / einfach">Direkt / einfach</option><option value="Registrierung erforderlich">Registrierung erforderlich</option><option value="Newsletter erforderlich">Newsletter erforderlich</option><option value="Social Media erforderlich">Social Media erforderlich</option><option value="Noch nicht geprüft">Noch nicht geprüft</option></select></label>
+  <label>Kurzer Hinweis<input id="newNote" maxlength="140" placeholder="z. B. tägliche Technikpreise"></label>
+  <button type="submit">Kalender hinzufügen</button>
+ </form><div id="addStatus" class="statusline" aria-live="polite"></div>
+</section>
+<section class="panel" style="background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:20px">
+ <h2 style="margin:0 0 7px;color:var(--g)">💾 Backup & Wiederherstellung</h2>
+ <p class="muted" style="margin:0 0 12px">Sichere Favoriten, Teilnahmen, eigene Kalender sowie übernommene und ignorierte Vorschläge als Datei.</p>
+ <div style="display:flex;flex-wrap:wrap;gap:8px">
+  <button id="exportBackup" type="button">Backup herunterladen</button>
+  <button id="importBackup" type="button">Backup importieren</button>
+  <input id="backupFile" type="file" accept="application/json,.json" hidden>
+ </div>
+ <p id="backupStatus" class="muted" aria-live="polite" style="margin:10px 0 0"></p>
+</section>
 <section class="panel">
  <h2>🔎 Noch mehr entdecken</h2>
  <div class="muted">Sammelseiten zum Stöbern – dort bitte jeden Veranstalter und die Teilnahmebedingungen einzeln prüfen.</div>
@@ -55,34 +84,56 @@ h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
 <p class="foot">Hinweis: „Besucht“ wird automatisch gesetzt, sobald du einen Kalender öffnest. „Teilgenommen“ kannst du separat abhaken, wenn du das Formular wirklich abgeschickt hast. Sterne markieren deine Favoriten. Alles wird lokal in diesem Browser gespeichert; beim Löschen der Browserdaten kann der Fortschritt verloren gehen. Teilnahmebedingungen und Datenschutz bitte vor jeder Teilnahme prüfen. Sky Extra ist ein Kundenbereich mit wechselnden Aktionen, kein täglicher Adventskalender.</p>
 </main><footer>Viel Glück und eine schöne Adventszeit! ✨</footer>
 <script>
-const entries = [{"name":"t-online","category":"Reisen & Technik","kind":"Quiz · Technik, Reisen und Sachpreise","url":"https://www.t-online.de/spiele/online-adventskalender/id_101395860/adventskalender-gewinnspiel-2026-jetzt-kostenlos-online-registrieren.html","note":"Tagesquiz und Hauptpreis"},{"name":"connect","category":"Reisen & Technik","kind":"Quiz · Technik und Kreuzfahrt","url":"https://spiele.connect.de/","note":"Technikpreise und Kreuzfahrt"},{"name":"FOCUS Online","category":"Reisen & Technik","kind":"Quiz · Geld, Reisen und Technik","url":"https://games.focus.de/adventskalender/","note":"Hauptpreis und Tagespreise"},{"name":"Süddeutsche Zeitung","category":"Reisen & Technik","kind":"Quiz · 3 Fragen täglich","url":"https://adventskalender.sueddeutsche.de/","note":"Tagespreise und Hauptpreis"},{"name":"Kaufland","category":"Händler & Alltag","kind":"Formular · Auto, Reisen und Technik","url":"https://filiale.kaufland.de/highlights/adventskalender.html","note":"Kaufland Card optional"},{"name":"dm","category":"Händler & Alltag","kind":"Türchen · Gutscheine und Produktpakete","url":"https://www.dm.de/neu/gewinnspiele/online-adventskalender/","note":"Täglich Sachpreise und Coupon"},{"name":"Rossmann","category":"Händler & Alltag","kind":"App · Technik und Sachpreise","url":"https://www.rossmann.de/de/k/aktionen/app-adventskalender","note":"Teilnahme in der App"},{"name":"Müller","category":"Händler & Alltag","kind":"Rätsel · Spielzeug und Games","url":"https://www.mueller.de/aktuelles/gewinnspiele/spielwaren-adventskalender/","note":"Tägliche Rätsel"},{"name":"Netto APPventskalender","category":"Händler & Alltag","kind":"App · Technik, Haushalt, Reisen","url":"https://www.netto-online.de/ueber-netto/adventskalender-2026.chtm","note":"Netto plus App erforderlich"},{"name":"toom","category":"Haus & Technik","kind":"Türchen · Bosch, Ryobi, Anker, Einhell","url":"https://toom.de/angebote-aktionen/adventskalender/","note":"Markenpreise aus dem Baumarkt"},{"name":"CASIO","category":"Haus & Technik","kind":"Formular · Uhren und Technik","url":"https://www.casio.com/de/advent-calendar/","note":"Aktuelle Bedingungen prüfen"},{"name":"HiPP","category":"Familie & Freizeit","kind":"Quiz · Familienpreise","url":"https://aktionen.hipp.de/hipp-adventskalender","note":"Datenschutz/Partnerhinweise beachten"},{"name":"AIDA","category":"Reisen & Technik","kind":"Türchen · Reisegutscheine","url":"https://aida.de/buchung/aktionen/adventskalender","note":"Reisegewinne"},{"name":"Aral","category":"Familie & Freizeit","kind":"Kundenkonto · Tagesgewinne","url":"https://mein.aral.de/adventskalender","note":"Aral-Konto erforderlich"},{"name":"Sky Extra","category":"Kunden-Extras","kind":"Sky-Kundenbereich · wechselnde Aktionen","url":"https://www.sky.de/sky-extra","note":"Kein klassischer täglicher Adventskalender"},{"name":"COMPUTER BILD","category":"Technik & Elektronik","kind":"Tagesfrage · Smart Home, Sound, Powerstations","url":"https://www.computerbild.de/adventskalender/","note":"Über 10.000 € Technikpreise; verpasste Türchen bis 01.01. nachholbar"},{"name":"BILD Adventskalender","category":"Technik & Elektronik","kind":"Quiz · Technik, Gaming, Haushalt und Reisen","url":"https://spiele.bild.de/adventskalender/","note":"Nintendo Switch 2, Smart-TV, ECOVACS, Reise- und Tankgutscheine; Extra-Lose optional"},{"name":"Zaphira Games","category":"Technik & Elektronik","kind":"Tägliches Türchen · Technik, Haushalt und Reisen","url":"https://zaphira.games/adventskalender/","note":"Hauptgewinn 5.000 €; u. a. Nintendo, iRobot, JBL und Reiseauszeit"},{"name":"Gamers.plus","category":"Gaming & Konsolen","kind":"Tägliches Formular · Gaming- und Technik-Sachpreise","url":"https://gamers.plus/","note":"Kostenlos, kein Kauf, kein Newsletter laut geprüften Bedingungen; Tagespreise auf der Veranstalterseite"},{"name":"ingame Adventskalender","category":"Gaming & Konsolen","kind":"Tägliche Quizfrage · Switch 2, PS5, Xbox, PC und Zubehör","url":"https://adventskalender.mmtz.de/calendar2/web/calendar/126?calendarid=126","note":"Täglich bis 23:59 Uhr teilnehmen; Tag 1: LEGO Harry Potter Bücherstütze"},{"name":"Game2Gether Hardware-Kalender","category":"Technik & Elektronik","kind":"Tägliches Gewinnformular · Gaming-Hardware und Technik","url":"https://game2gether.de/2026/12/hardware-adventskalender-2026-tag-1/","note":"Tag 1: Yamaha Gaming-Audiobundle; Teilnahme rückwirkend bis 06.01.2027"},{"name":"Hardware-Journal","category":"Technik & Elektronik","kind":"Tägliches Formular · PC-Hardware und Gaming","url":"https://www.hardware-journal.de/adventskalender-2026","note":"Community-Account erforderlich; Newsletter-Zustimmung ist laut Bedingungen mit dem Account verbunden"}];
+const baseEntries = [{"name":"t-online","category":"Reisen & Technik","kind":"Quiz · Technik, Reisen und Sachpreise","url":"https://www.t-online.de/spiele/online-adventskalender/id_101395860/adventskalender-gewinnspiel-2026-jetzt-kostenlos-online-registrieren.html","note":"Tagesquiz und Hauptpreis"},{"name":"connect","category":"Reisen & Technik","kind":"Quiz · Technik und Kreuzfahrt","url":"https://spiele.connect.de/","note":"Technikpreise und Kreuzfahrt"},{"name":"FOCUS Online","category":"Reisen & Technik","kind":"Quiz · Geld, Reisen und Technik","url":"https://games.focus.de/adventskalender/","note":"Hauptpreis und Tagespreise"},{"name":"Süddeutsche Zeitung","category":"Reisen & Technik","kind":"Quiz · 3 Fragen täglich","url":"https://adventskalender.sueddeutsche.de/","note":"Tagespreise und Hauptpreis"},{"name":"Kaufland","category":"Händler & Alltag","kind":"Formular · Auto, Reisen und Technik","url":"https://filiale.kaufland.de/highlights/adventskalender.html","note":"Kaufland Card optional"},{"name":"dm","category":"Händler & Alltag","kind":"Türchen · Gutscheine und Produktpakete","url":"https://www.dm.de/neu/gewinnspiele/online-adventskalender/","note":"Täglich Sachpreise und Coupon"},{"name":"Rossmann","category":"Händler & Alltag","kind":"App · Technik und Sachpreise","url":"https://www.rossmann.de/de/k/aktionen/app-adventskalender","note":"Teilnahme in der App"},{"name":"Müller","category":"Händler & Alltag","kind":"Rätsel · Spielzeug und Games","url":"https://www.mueller.de/aktuelles/gewinnspiele/spielwaren-adventskalender/","note":"Tägliche Rätsel"},{"name":"Netto APPventskalender","category":"Händler & Alltag","kind":"App · Technik, Haushalt, Reisen","url":"https://www.netto-online.de/ueber-netto/adventskalender-2026.chtm","note":"Netto plus App erforderlich"},{"name":"toom","category":"Haus & Technik","kind":"Türchen · Bosch, Ryobi, Anker, Einhell","url":"https://toom.de/angebote-aktionen/adventskalender/","note":"Markenpreise aus dem Baumarkt"},{"name":"CASIO","category":"Haus & Technik","kind":"Formular · Uhren und Technik","url":"https://www.casio.com/de/advent-calendar/","note":"Aktuelle Bedingungen prüfen"},{"name":"HiPP","category":"Familie & Freizeit","kind":"Quiz · Familienpreise","url":"https://aktionen.hipp.de/hipp-adventskalender","note":"Datenschutz/Partnerhinweise beachten"},{"name":"AIDA","category":"Reisen & Technik","kind":"Türchen · Reisegutscheine","url":"https://aida.de/buchung/aktionen/adventskalender","note":"Reisegewinne"},{"name":"Aral","category":"Familie & Freizeit","kind":"Kundenkonto · Tagesgewinne","url":"https://mein.aral.de/adventskalender","note":"Aral-Konto erforderlich"},{"name":"Sky Extra","category":"Kunden-Extras","kind":"Sky-Kundenbereich · wechselnde Aktionen","url":"https://www.sky.de/sky-extra","note":"Kein klassischer täglicher Adventskalender"},{"name":"COMPUTER BILD","category":"Technik & Elektronik","kind":"Tagesfrage · Smart Home, Sound, Powerstations","url":"https://www.computerbild.de/adventskalender/","note":"Über 10.000 € Technikpreise; verpasste Türchen bis 01.01. nachholbar"},{"name":"BILD Adventskalender","category":"Technik & Elektronik","kind":"Quiz · Technik, Gaming, Haushalt und Reisen","url":"https://spiele.bild.de/adventskalender/","note":"Nintendo Switch 2, Smart-TV, ECOVACS, Reise- und Tankgutscheine; Extra-Lose optional"},{"name":"Zaphira Games","category":"Technik & Elektronik","kind":"Tägliches Türchen · Technik, Haushalt und Reisen","url":"https://zaphira.games/adventskalender/","note":"Hauptgewinn 5.000 €; u. a. Nintendo, iRobot, JBL und Reiseauszeit"},{"name":"Gamers.plus","category":"Gaming & Konsolen","kind":"Tägliches Formular · Gaming- und Technik-Sachpreise","url":"https://gamers.plus/","note":"Kostenlos, kein Kauf, kein Newsletter laut geprüften Bedingungen; Tagespreise auf der Veranstalterseite"},{"name":"ingame Adventskalender","category":"Gaming & Konsolen","kind":"Tägliche Quizfrage · Switch 2, PS5, Xbox, PC und Zubehör","url":"https://adventskalender.mmtz.de/calendar2/web/calendar/126?calendarid=126","note":"Täglich bis 23:59 Uhr teilnehmen; Tag 1: LEGO Harry Potter Bücherstütze"},{"name":"Game2Gether Hardware-Kalender","category":"Technik & Elektronik","kind":"Tägliches Gewinnformular · Gaming-Hardware und Technik","url":"https://game2gether.de/2026/12/hardware-adventskalender-2026-tag-1/","note":"Tag 1: Yamaha Gaming-Audiobundle; Teilnahme rückwirkend bis 06.01.2027"},{"name":"Hardware-Journal","category":"Technik & Elektronik","kind":"Tägliches Formular · PC-Hardware und Gaming","url":"https://www.hardware-journal.de/adventskalender-2026","note":"Community-Account erforderlich; Newsletter-Zustimmung ist laut Bedingungen mit dem Account verbunden"}];
 const KEY="advent2026-hub-v2";
 let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
-let category="Alle",onlyOpen=false,onlyFav=false;
+let category="Alle",onlyOpen=false,onlyFav=false,currentView="mine",discoveries=[];
 const $=id=>document.getElementById(id);
+function settings(){if(!state.__appSettings||typeof state.__appSettings!=="object")state.__appSettings={hiddenNames:[],ignoredDiscoveryIds:[],customEntries:[]};if(!Array.isArray(state.__appSettings.hiddenNames))state.__appSettings.hiddenNames=[];if(!Array.isArray(state.__appSettings.ignoredDiscoveryIds))state.__appSettings.ignoredDiscoveryIds=[];if(!Array.isArray(state.__appSettings.customEntries))state.__appSettings.customEntries=[];return state.__appSettings}
+let entries=[...baseEntries,...settings().customEntries];
+function normUrl(url){try{let u=new URL(url);u.hash="";if(u.pathname.length>1)u.pathname=u.pathname.replace(/\/$/,"");return u.toString().toLowerCase()}catch(e){return String(url||"").trim().toLowerCase()}}
+function duplicateEntry(name,url){const n=String(name).trim().toLocaleLowerCase("de"),u=normUrl(url);return entries.some(x=>x.name.trim().toLocaleLowerCase("de")===n||normUrl(x.url)===u)}
+function isHidden(name){return settings().hiddenNames.includes(name)}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
 function rowState(name){return state[name]||{}}
 function update(){
- const visited=entries.filter(x=>rowState(x.name).visited).length,joined=entries.filter(x=>rowState(x.name).joined).length,p=Math.round(visited/entries.length*100);
- $("counter").textContent=`${visited} von ${entries.length} Kalendern besucht`;
+ const visibleEntries=entries.filter(x=>!isHidden(x.name));
+ const visited=visibleEntries.filter(x=>rowState(x.name).visited).length,joined=visibleEntries.filter(x=>rowState(x.name).joined).length,p=Math.round(visited/Math.max(visibleEntries.length,1)*100);
+ $("counter").textContent=`${visited} von ${visibleEntries.length} aktiven Kalendern besucht`;
  $("subcount").textContent=`${visited} besucht · ${joined} Teilnahmen`;
  $("percent").textContent=p+" %";$("bar").style.width=p+"%";
 }
+function setView(view){currentView=view;$ ("myView").hidden=view!=="mine";$ ("discoverView").hidden=view!=="discover";$ ("myTab").classList.toggle("active",view==="mine");$ ("discoverTab").classList.toggle("active",view==="discover");if(view==="discover")renderDiscoveries()}
+function updateDiscoverBadge(){const count=discoveries.filter(d=>!settings().ignoredDiscoveryIds.includes(d.id)&&!entries.some(e=>normUrl(e.url)===normUrl(d.url)||e.name.toLowerCase()===d.name.toLowerCase())).length;$ ("discoverBadge").textContent=count?"· "+count:""}
+function qualityTag(text,cls=""){const span=document.createElement("span");span.className="tag "+cls;span.textContent=text;return span}
+function renderDiscoveries(){
+ const host=$("discoverList");host.innerHTML="";const ignored=settings().ignoredDiscoveryIds;
+ const pending=discoveries.filter(d=>!ignored.includes(d.id)&&!entries.some(e=>normUrl(e.url)===normUrl(d.url)||e.name.toLowerCase()===d.name.toLowerCase()));
+ $("discoverStatus").textContent=pending.length?`${pending.length} neue Vorschläge · bitte vor der Teilnahme Veranstalterseite prüfen.`:"Aktuell keine neuen, noch nicht bearbeiteten Vorschläge.";
+ pending.forEach(d=>{const card=document.createElement("article");card.className="discover-card";const title=document.createElement("h3");title.textContent=d.name;const meta=document.createElement("div");meta.className="muted";meta.textContent=d.category+" · "+d.kind;const note=document.createElement("p");note.className="note";note.textContent=d.note||"";const source=document.createElement("div");source.className="statusline";source.textContent=d.source?"Quelle: "+d.source:"Quelle: noch nicht dokumentiert";if(d.sourceUrl){const sourceLink=document.createElement("a");sourceLink.href=d.sourceUrl;sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";sourceLink.textContent=" · Bedingungen/Quelle ↗";source.append(sourceLink)}const tags=document.createElement("div");tags.append(qualityTag(d.effort||"Noch nicht geprüft",d.effort&&d.effort.includes("Newsletter")?"warn":""));if(d.verified)tags.append(qualityTag("Veranstalterseite geprüft","info"));const actions=document.createElement("div");actions.className="discover-actions";const take=document.createElement("button");take.textContent="In meine Liste übernehmen";take.onclick=()=>{if(duplicateEntry(d.name,d.url)){alert("Dieser Kalender ist bereits in deiner Liste.");return;}settings().customEntries.push({...d,sourceDiscoveryId:d.id});settings().ignoredDiscoveryIds=settings().ignoredDiscoveryIds.filter(x=>x!==d.id);entries.push({...d,sourceDiscoveryId:d.id});save();renderDiscoveries();renderChips();renderList();update();updateDiscoverBadge()};const ignore=document.createElement("button");ignore.textContent="Ignorieren";ignore.onclick=()=>{settings().ignoredDiscoveryIds.push(d.id);save();renderDiscoveries();renderIgnored();updateDiscoverBadge()};const link=document.createElement("a");link.className="open";link.href=d.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Zur Aktionsseite ↗";actions.append(take,ignore,link);card.append(title,meta,note,source,tags,actions);host.append(card)});
+ renderIgnored();updateDiscoverBadge();
+}
+function renderIgnored(){const host=$("ignoredList");host.innerHTML="";const ids=settings().ignoredDiscoveryIds;const rows=discoveries.filter(d=>ids.includes(d.id));if(!rows.length){host.textContent="Keine ignorierten Vorschläge.";host.className="muted";return}host.className="";rows.forEach(d=>{const row=document.createElement("div");row.className="hidden-row";const name=document.createElement("b");name.textContent=d.name;const btn=document.createElement("button");btn.className="smallbtn";btn.textContent="Wieder anzeigen";btn.onclick=()=>{settings().ignoredDiscoveryIds=settings().ignoredDiscoveryIds.filter(x=>x!==d.id);save();renderDiscoveries()};row.append(name,btn);host.append(row)})}
+async function loadDiscoveries(){try{const res=await fetch("./discoveries.json",{cache:"no-store"});if(!res.ok)throw new Error("HTTP "+res.status);const data=await res.json();discoveries=Array.isArray(data.items)?data.items:[];$ ("discoverStatus").textContent="Vorschlagsliste geladen · Stand: "+(data.updated||"unbekannt");renderDiscoveries()}catch(e){discoveries=[];$ ("discoverStatus").textContent="Die Vorschlagsliste konnte nicht geladen werden. Prüfe die Internetverbindung oder aktualisiere die App.";renderDiscoveries()}}
+$("myTab").onclick=()=>setView("mine");$("discoverTab").onclick=()=>setView("discover");
+$("toggleIgnored").onclick=()=>{const el=$("ignoredList");el.hidden=!el.hidden;$("toggleIgnored").textContent=el.hidden?"Ignorierte anzeigen":"Ignorierte verbergen"};
+$("addForm").addEventListener("submit",e=>{e.preventDefault();const item={name:$("newName").value.trim(),url:$("newUrl").value.trim(),category:$("newCategory").value,kind:"Eigener Eintrag · manuell hinzugefügt",effort:$("newEffort").value,note:$("newNote").value.trim()||"Eigener Kalender"};if(!/^https?:\/\//i.test(item.url)){ $("addStatus").textContent="Bitte einen gültigen http(s)-Link eingeben.";return}if(duplicateEntry(item.name,item.url)){ $("addStatus").textContent="Diesen Kalender gibt es bereits (Name oder Link stimmen überein).";return}settings().customEntries.push(item);entries.push(item);save();e.target.reset();$("addStatus").textContent="Kalender wurde deiner Liste hinzugefügt.";renderChips();renderList();update()});
 function renderDays(){
  const now=new Date(),month=now.getMonth(),today=now.getDate();
  $("days").innerHTML="";
  for(let d=1;d<=24;d++){let b=document.createElement("div");b.className="day"+(month===11&&today===d?" today":"")+(month===11&&d<today?" past":"");b.textContent=d;b.title="Adventstag "+d;$("days").appendChild(b)}
 }
 function renderChips(){
- const cats=["Alle",...new Set(entries.map(x=>x.category))];$("chips").innerHTML="";
+ const visibleEntries=entries.filter(x=>!isHidden(x.name));const cats=["Alle",...new Set(visibleEntries.map(x=>x.category))];$("chips").innerHTML="";
  cats.forEach(c=>{let b=document.createElement("button");b.className="chip"+(category===c?" active":"");b.textContent=c;b.onclick=()=>{category=c;renderChips();renderList()};$("chips").appendChild(b)})
 }
 function renderList(){
  const q=$("search").value.toLocaleLowerCase("de");$("list").innerHTML="";
- const groups=[...new Set(entries.map(x=>x.category))];
+ const visibleEntries=entries.filter(x=>!isHidden(x.name));
+ const groups=[...new Set(visibleEntries.map(x=>x.category))];
  groups.forEach(g=>{
   if(category!=="Alle"&&category!==g)return;
-  const items=entries.filter(x=>x.category===g&&(!onlyOpen||!rowState(x.name).visited)&&(!onlyFav||rowState(x.name).fav)&&(!q||(x.name+" "+x.kind+" "+x.note).toLocaleLowerCase("de").includes(q)));
+  const items=visibleEntries.filter(x=>x.category===g&&(!onlyOpen||!rowState(x.name).visited)&&(!onlyFav||rowState(x.name).fav)&&(!q||(x.name+" "+x.kind+" "+x.note).toLocaleLowerCase("de").includes(q)));
   if(!items.length)return;
   let h=document.createElement("h2");h.textContent=g;$("list").appendChild(h);
   items.forEach(item=>{
@@ -91,13 +142,14 @@ function renderList(){
    const info=document.createElement("div");info.className="info";
    const name=document.createElement("div");name.className="name";name.textContent=item.name;
    const kind=document.createElement("div");kind.className="kind";kind.textContent=item.kind;
-   const note=document.createElement("div");note.className="note";note.textContent=item.note;
+   const note=document.createElement("div");note.className="note";note.textContent=item.note+(item.effort?" · "+item.effort:"");
    info.append(name,kind,note);
    const actions=document.createElement("div");actions.className="actions";
    const fav=document.createElement("button");fav.className="star"+(s.fav?" on":"");fav.textContent=s.fav?"★":"☆";fav.title="Favorit markieren";fav.onclick=()=>{s.fav=!s.fav;state[item.name]=s;save();renderList()};
+   const hide=document.createElement("button");hide.className="hidebtn";hide.textContent="Ausblenden";hide.title="Aus der zentralen Liste ausblenden";hide.onclick=()=>{const h=settings().hiddenNames;if(!h.includes(item.name))h.push(item.name);save();renderChips();renderList();renderHidden();update()};
    const join=document.createElement("button");join.className="join";join.textContent=s.joined?"✓ Dabei":"Teilgenommen";join.title="Teilnahme bestätigt umschalten";join.onclick=()=>{s.joined=!s.joined;state[item.name]=s;save();renderList();update()};
    const a=document.createElement("a");a.className="open";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=s.visited?"Erneut öffnen ↗":"Öffnen ↗";a.onclick=()=>{s.visited=true;state[item.name]=s;save();setTimeout(()=>{update();renderList()},0)};
-   actions.append(fav,join,a);card.append(check,info,actions);$("list").appendChild(card);
+   actions.append(fav,join,hide,a);card.append(check,info,actions);$("list").appendChild(card);
   });
  });
  if(!$("list").children.length){let p=document.createElement("p");p.className="foot";p.textContent="Keine passenden Kalender gefunden."; $("list").appendChild(p)}
@@ -105,7 +157,56 @@ function renderList(){
 $("search").addEventListener("input",renderList);
 $("favfilter").onclick=()=>{onlyFav=!onlyFav;$("favfilter").textContent=onlyFav?"★ Alle anzeigen":"★ Favoriten";renderList()};
 $("openfilter").onclick=()=>{onlyOpen=!onlyOpen;$("openfilter").textContent=onlyOpen?"Alle anzeigen":"Offene anzeigen";renderList()};
-$("reset").onclick=()=>{if(confirm("Alle Häkchen und Favoriten zurücksetzen?")){state={};save();renderList();update()}};
-renderDays();renderChips();renderList();update();
+$("reset").onclick=()=>{if(confirm("Alle Häkchen und Favoriten zurücksetzen? Ausgeblendete Kalender bleiben ausgeblendet.")){const keep={__appSettings:settings()};state=keep;save();renderList();update()}};
+function renderHidden(){
+ const names=settings().hiddenNames.filter(n=>entries.some(x=>x.name===n));
+ $("hiddenCount").textContent=`${names.length} ausgeblendet`;$("hiddenList").innerHTML="";
+ if(!names.length){const p=document.createElement("p");p.className="muted";p.textContent="Du hast derzeit keine Kalender ausgeblendet.";$("hiddenList").appendChild(p);return}
+ names.forEach(name=>{const item=entries.find(x=>x.name===name);const row=document.createElement("div");row.className="hidden-row";const info=document.createElement("div");info.innerHTML="";const title=document.createElement("b");title.textContent=name;const sub=document.createElement("div");sub.className="muted";sub.textContent=item.category;info.append(title,sub);const btn=document.createElement("button");btn.className="smallbtn";btn.textContent="Wieder einblenden";btn.onclick=()=>{settings().hiddenNames=settings().hiddenNames.filter(n=>n!==name);save();renderHidden();renderChips();renderList();update()};row.append(info,btn);$("hiddenList").appendChild(row)})
+}
+$("toggleHidden").onclick=()=>{const box=$("hiddenList"),open=box.hidden;box.hidden=!open;$("toggleHidden").textContent=open?"Ausgeblendete verbergen":"Ausgeblendete anzeigen";$("toggleHidden").setAttribute("aria-expanded",String(open));};
+
+function setBackupStatus(message, bad=false){
+ const el=$("backupStatus"); if(el){el.textContent=message;el.style.color=bad?"#a33":"var(--muted)";}
+}
+$("exportBackup").addEventListener("click",()=>{
+ try{
+  const payload={
+   format:"advent-gewinnspielzentrale-backup",
+   schemaVersion:2,
+   exportedAt:new Date().toISOString(),
+   app:"Advents-Gewinnspielzentrale 2026",
+   storageKey:KEY,
+   state:state
+  };
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="advent-gewinnspielzentrale-backup-"+new Date().toISOString().slice(0,10)+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  setBackupStatus("Backup wurde erstellt. Bewahre die JSON-Datei sicher auf.");
+ }catch(e){setBackupStatus("Backup konnte nicht erstellt werden.",true);}
+});
+$("importBackup").addEventListener("click",()=>$("backupFile").click());
+$("backupFile").addEventListener("change",async event=>{
+ const file=event.target.files&&event.target.files[0]; if(!file)return;
+ try{
+  const payload=JSON.parse(await file.text());
+  if(payload.format!=="advent-gewinnspielzentrale-backup"||![1,2].includes(payload.schemaVersion)||!payload.state||typeof payload.state!=="object"||Array.isArray(payload.state)){
+   throw new Error("Ungültiges Backup-Format");
+  }
+  const ok=confirm("Das Backup ersetzt deine aktuell gespeicherten Kalender, Häkchen, Favoriten und Verwaltungslisten. Fortfahren?");
+  if(!ok){setBackupStatus("Import abgebrochen.");return;}
+  state=payload.state;
+  entries=[...baseEntries,...settings().customEntries];
+  save();renderChips();renderList();renderHidden();update();renderDiscoveries();
+  setBackupStatus("Backup erfolgreich wiederhergestellt.");
+ }catch(e){setBackupStatus("Diese Datei ist kein gültiges Backup dieser Advents-App.",true);}
+ finally{event.target.value="";}
+});
+
+renderDays();renderChips();renderList();renderHidden();update();loadDiscoveries();
 if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{})); }
 </script></body></html>

@@ -1,0 +1,77 @@
+{
+  "updated": "01.12.2026",
+  "items": [
+    {
+      "id": "tesa-advent-2026",
+      "name": "tesa Adventskalender 2026",
+      "category": "Technik & Elektronik",
+      "kind": "Tägliches Rätsel · Hauptgewinn iPhone 18 Pro Max und tesa-Pakete",
+      "url": "https://www.tesa.com/de-de/buero-und-zuhause/lp/weihnachten/advent-calendar",
+      "note": "24 Fragen sammeln; das Lösungswort kann vom 24. bis 31.12. eingereicht werden. Newsletter ist laut Teilnahmebedingungen nicht erforderlich.",
+      "effort": "Tägliches Rätsel · keine Newsletter-Pflicht",
+      "verified": true,
+      "source": "Offizielle tesa-Teilnahmebedingungen",
+      "sourceUrl": "https://www.tesa.com/de-de/buero-und-zuhause/lp/teilnahmebedingungen-consumer-gewinnspiel-adventskalender"
+    },
+    {
+      "id": "playstation-blog-weihnachtsgewinnspiel-2026",
+      "name": "PlayStation Weihnachtsgewinnspiel 2026",
+      "category": "Gaming & Konsolen",
+      "kind": "Tägliche Aufgabe · PlayStation-Preise",
+      "url": "https://blog.de.playstation.com/2026/11/30/das-grosse-playstation-weihnachtsgewinnspiel-2026-taeglich-mitmachen-gewinnen/",
+      "note": "Tägliche Runde vom 1. bis 24.12.; jede Tagesaufgabe endet um 23:59 Uhr. Teilnahmebedingungen vorab prüfen.",
+      "effort": "Tagesaufgabe · Details prüfen",
+      "verified": true,
+      "source": "Offizieller deutschsprachiger PlayStation Blog",
+      "sourceUrl": "https://blog.de.playstation.com/2026/11/30/das-grosse-playstation-weihnachtsgewinnspiel-2026-taeglich-mitmachen-gewinnen/"
+    },
+    {
+      "id": "inside-digital-advent-2026",
+      "name": "inside digital Adventsdorf 2026",
+      "category": "Technik & Elektronik",
+      "kind": "Tägliche Türchen · Technik- und Sachpreise",
+      "url": "https://www.inside-digital.de/adventskalender",
+      "note": "Achtung: Teilnahme setzt laut Veranstalter eine kostenlose Newsletter-Anmeldung mit E-Mail-Bestätigung voraus; wöchentliche und tägliche Marketing-Mails.",
+      "effort": "Newsletter erforderlich",
+      "verified": true,
+      "source": "Offizielle Teilnahmebedingungen von inside digital",
+      "sourceUrl": "https://www.inside-digital.de/adventskalender-bedingungen"
+    },
+    {
+      "id": "edeka-ferrero-weihnachtsgewinnspiel-2026",
+      "name": "EDEKA & Ferrero – Unser Fest mit Herz!",
+      "category": "Haushalt & Familie",
+      "kind": "Tägliches Mini-Game · Familienurlaub, KitchenAid, Cricut, Airfryer und Gutscheine",
+      "url": "https://www.edeka-ferrero-gewinnspiel.de/",
+      "note": "Bis 24.12.2026 täglich einmal teilnehmen. Über 5.800 Gewinne, darunter 22 Familienreise-Gutscheine à 5.000 €, 111 KitchenAid-Küchenmaschinen und 260 Philips Airfryer. Kostenlose Teilnahme; E-Mail-Registrierung mit Bestätigung erforderlich. Separate Sonderverlosung mit Ferrero-Newsletter ist optional.",
+      "effort": "Kostenlos · E-Mail-Registrierung + tägliches Mini-Game · Newsletter nur für Sonderverlosung",
+      "verified": true,
+      "source": "Offizielle Aktionsseite und Teilnahmebedingungen von Ferrero",
+      "sourceUrl": "https://www.edeka-ferrero-gewinnspiel.de/teilnahmebedingungen"
+    },
+    {
+      "id": "urlaubsguru-adventskalender-2026",
+      "name": "Urlaubsguru Adventskalender 2026",
+      "category": "Reisen & Urlaub",
+      "kind": "24 tägliche Reisegewinne · Tagesgewinnspiel",
+      "url": "https://www.urlaubsguru.de/info/adventskalender/",
+      "note": "Vom 1. bis 24.12. täglich ein neuer Reisegewinn. Teilnahme über die Urlaubsguru-App: kostenloses Konto, tägliche Teilnahme und Bestätigung per E-Mail erforderlich. Verpasste Tage sind nicht nachholbar.",
+      "effort": "Kostenlos · App + Benutzerkonto · tägliche E-Mail-Bestätigung",
+      "verified": true,
+      "source": "Offizielle Urlaubsguru-Informationen zum Adventskalender",
+      "sourceUrl": "https://www.urlaubsguru.de/info/adventskalender/"
+    },
+    {
+      "id": "fressnapf-adventskalender-2026",
+      "name": "Fressnapf Online-Adventskalender 2026",
+      "category": "Haushalt & Familie",
+      "kind": "Tägliche Türchen · Luftreiniger, Gutscheine und Haustierpreise",
+      "url": "https://www.fressnapf.de/aktionen-angebote/online-adventskalender/",
+      "note": "Vom 1. bis 24.12. täglich neue Überraschungen. Genannt werden unter anderem 3 mobile REMKO-Luftreiniger, Fressnapf-Gutscheine und Friends-Coupons. Eher Ergänzung als Technik-Hauptkalender; Teilnahme- und Newsletterbedingungen vorab prüfen.",
+      "effort": "Teilnahmebedingungen prüfen · Friends-Mitgliedschaft für Friends-Coupons",
+      "verified": true,
+      "source": "Offizielle Fressnapf-Aktionsseite",
+      "sourceUrl": "https://www.fressnapf.de/aktionen-angebote/online-adventskalender/"
+    }
+  ]
+}
