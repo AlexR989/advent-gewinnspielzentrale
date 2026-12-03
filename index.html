@@ -28,7 +28,7 @@ h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
 .toolsrow{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:10px 1px}.smallbtn{font-size:.78rem;padding:7px 9px}.filter-select{font:inherit;font-size:.78rem;padding:7px 28px 7px 9px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);max-width:100%}
 .panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:20px}
 .panel h2{margin:0 0 7px}.manage-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.hidden-list{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.hidden-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.hidden-row:last-child{border-bottom:0}.hidebtn{font-size:.72rem;padding:6px 7px;background:#f7f8f5}.directory{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.directory a{color:var(--g2);font-weight:700}
-.daygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.day{padding:9px 2px;text-align:center;border-radius:9px;background:#f1f2ec;border:1px solid var(--line);font-size:.8rem}.day.today{background:#f5ebd0;border-color:#d6b76b;font-weight:800}.day.past{opacity:.6}
+.daygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}.day{padding:9px 2px;text-align:center;border-radius:9px;background:#f1f2ec;border:1px solid var(--line);font-size:.8rem;cursor:pointer;color:var(--ink)}.day.today{background:#f5ebd0;border-color:#d6b76b;font-weight:800}.day.past{opacity:.8}.day.selected{background:var(--g);border-color:var(--g);color:#fff;font-weight:850}.day-help{font-size:.7rem;color:var(--muted);margin-top:5px}
 .foot{font-size:.78rem;color:var(--muted);margin:17px 3px}
 .tabs{display:flex;gap:8px;margin:16px 0 8px}.tab{flex:1;font-weight:750}.tab.active{background:var(--g);border-color:var(--g);color:#fff}.tag{display:inline-block;font-size:.68rem;font-weight:750;border-radius:20px;padding:3px 7px;background:#edf2eb;color:#315b3d;margin:4px 4px 0 0}.tag.warn{background:#fff1d7;color:#805500}.tag.info{background:#e8eef8;color:#31527c}.discover-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}.discover-card h3{margin:0 0 4px;font-size:1rem;color:var(--g)}.discover-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.discover-filter-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.discover-filter-row label{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}.discover-check{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.8rem;color:var(--muted)}.discover-card .kind{margin:4px 0}.discover-card .note{line-height:1.45}.discover-card .tag{line-height:1.35}.formgrid{display:grid;grid-template-columns:1fr;gap:8px}.formgrid input,.formgrid select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}.formgrid label{font-size:.8rem;color:var(--muted);font-weight:650}.statusline{font-size:.78rem;color:var(--muted);margin-top:7px}footer{text-align:center;color:var(--muted);font-size:.75rem;padding:0 15px 25px}
 @media(min-width:600px){main{padding-top:22px}.item{padding:13px 15px;grid-template-columns:26px minmax(0,1fr)}.actions{flex-wrap:nowrap;width:auto}.actions .open{margin-left:0}.daygrid{grid-template-columns:repeat(12,1fr)}}
@@ -40,7 +40,7 @@ h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
  <div class="stats"><div><div style="font-weight:800">Dein Fortschritt</div><div class="muted" id="subcount">0 besucht · 0 Teilnahmen</div></div><div class="big" id="percent">0 %</div></div>
  <div class="track"><div class="bar" id="bar"></div></div>
  <div class="stats"><span class="muted" id="counter">0 von 15 Kalendern besucht</span><button class="smallbtn" id="reset">Zurücksetzen</button></div>
- <div class="daygrid" id="days" aria-label="Adventstage"></div>
+ <div class="daygrid" id="days" aria-label="Adventstage"></div><div class="day-help">Wähle oben einen Tag aus. Unten siehst du bei jedem Kalender, ob du ihn an diesem Tag bereits erledigt hast.</div>
 </section>
 <div class="tabs"><button id="myTab" class="tab active">Meine Kalender</button><button id="discoverTab" class="tab">Entdecken <span id="discoverBadge"></span></button></div>
 <section id="myView"><div class="tools"><input id="search" type="search" placeholder="Kalender suchen …" aria-label="Kalender suchen"><button id="favfilter" class="smallbtn">★ Favoriten</button></div>
@@ -96,6 +96,7 @@ const baseEntries = [{"name":"t-online","category":"Reisen & Technik","kind":"Qu
 const KEY="advent2026-hub-v2";
 let state={};try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){}
 let category="Alle",statusFilter="all",onlyFav=false,currentView="mine",discoveries=[];
+let selectedDay=Math.min(24,Math.max(1,new Date().getMonth()===11?new Date().getDate():1));
 const $=id=>document.getElementById(id);
 function settings(){if(!state.__appSettings||typeof state.__appSettings!=="object")state.__appSettings={hiddenNames:[],ignoredDiscoveryIds:[],customEntries:[]};if(!Array.isArray(state.__appSettings.hiddenNames))state.__appSettings.hiddenNames=[];if(!Array.isArray(state.__appSettings.ignoredDiscoveryIds))state.__appSettings.ignoredDiscoveryIds=[];if(!Array.isArray(state.__appSettings.customEntries))state.__appSettings.customEntries=[];return state.__appSettings}
 let entries=[...baseEntries,...settings().customEntries];
@@ -165,7 +166,13 @@ $("addForm").addEventListener("submit",e=>{e.preventDefault();const item={name:$
 function renderDays(){
  const now=new Date(),month=now.getMonth(),today=now.getDate();
  $("days").innerHTML="";
- for(let d=1;d<=24;d++){let b=document.createElement("div");b.className="day"+(month===11&&today===d?" today":"")+(month===11&&d<today?" past":"");b.textContent=d;b.title="Adventstag "+d;$("days").appendChild(b)}
+ for(let d=1;d<=24;d++){
+  const b=document.createElement("button");b.type="button";
+  b.className="day"+(month===11&&today===d?" today":"")+(month===11&&d<today?" past":"")+(selectedDay===d?" selected":"");
+  b.textContent=d;b.title=`Adventstag ${d} auswählen`;b.setAttribute("aria-pressed",String(selectedDay===d));
+  b.onclick=()=>{selectedDay=d;renderDays();renderList()};
+  $("days").appendChild(b)
+ }
 }
 function renderChips(){
  const visibleEntries=entries.filter(x=>!isHidden(x.name));const cats=["Alle",...new Set(visibleEntries.map(x=>x.category))];$("chips").innerHTML="";
@@ -189,18 +196,16 @@ function renderList(){
    const note=document.createElement("div");note.className="note";note.textContent=item.note+(item.effort?" · "+item.effort:"");
    info.append(name,kind,note);
    const dayProgress=document.createElement("div");dayProgress.className="day-progress";
-   const dayHead=document.createElement("div");dayHead.className="day-progress-head";
    const completed=Array.isArray(s.doneDays)?s.doneDays.map(Number).filter(d=>Number.isInteger(d)&&d>=1&&d<=24):[];
-   const dayLabel=document.createElement("span");dayLabel.className="day-progress-label";dayLabel.textContent=`Erledigte Tage: ${completed.length} / 24`;
-   const dayToggle=document.createElement("button");dayToggle.className="day-toggle smallbtn";dayToggle.textContent="Tage abhaken";dayToggle.setAttribute("aria-expanded","false");
-   const dayPicks=document.createElement("div");dayPicks.className="day-picks";dayPicks.hidden=true;
-   for(let d=1;d<=24;d++){
-    const dayBtn=document.createElement("button");dayBtn.type="button";dayBtn.className="day-pick"+(completed.includes(d)?" done":"");dayBtn.textContent=String(d);dayBtn.title=`Adventstag ${d} ${completed.includes(d)?"als erledigt markiert":"als erledigt markieren"}`;dayBtn.setAttribute("aria-pressed",String(completed.includes(d)));
-    dayBtn.onclick=()=>{const days=Array.isArray(s.doneDays)?s.doneDays.map(Number):[];const has=days.includes(d);s.doneDays=has?days.filter(x=>x!==d):[...days,d].sort((a,b)=>a-b);if(!has)s.visited=true;state[item.name]=s;save();renderList();update()};
-    dayPicks.appendChild(dayBtn);
-   }
-   dayToggle.onclick=()=>{dayPicks.hidden=!dayPicks.hidden;dayToggle.textContent=dayPicks.hidden?"Tage abhaken":"Tage verbergen";dayToggle.setAttribute("aria-expanded",String(!dayPicks.hidden))};
-   dayHead.append(dayLabel,dayToggle);const dayHelp=document.createElement("div");dayHelp.className="day-help";dayHelp.textContent="Tippe die Tage an, an denen du bereits mitgemacht hast – auch rückwirkend.";dayProgress.append(dayHead,dayPicks,dayHelp);
+   const isDone=completed.includes(selectedDay);
+   const dayHead=document.createElement("div");dayHead.className="day-progress-head";
+   const dayLabel=document.createElement("span");dayLabel.className="day-progress-label";dayLabel.textContent=`Tag ${selectedDay}: ${isDone?"Erledigt":"Noch offen"} · ${completed.length}/24 Tage insgesamt`;
+   const dayBtn=document.createElement("button");dayBtn.className="day-toggle smallbtn";dayBtn.textContent=isDone?"Erledigt ✓":"Als erledigt markieren";
+   dayBtn.setAttribute("aria-pressed",String(isDone));
+   dayBtn.onclick=()=>{const days=Array.isArray(s.doneDays)?s.doneDays.map(Number):[];const has=days.includes(selectedDay);s.doneDays=has?days.filter(x=>x!==selectedDay):[...days,selectedDay].sort((a,b)=>a-b);if(!has)s.visited=true;state[item.name]=s;save();renderList();update()};
+   dayHead.append(dayLabel,dayBtn);
+   const dayHelp=document.createElement("div");dayHelp.className="day-help";dayHelp.textContent="Oben einen anderen Adventstag auswählen, um den Status dieses Tages für alle Kalender zu sehen.";
+   dayProgress.append(dayHead,dayHelp);
    const actions=document.createElement("div");actions.className="actions";
    const fav=document.createElement("button");fav.className="star"+(s.fav?" on":"");fav.textContent=s.fav?"★":"☆";fav.title="Favorit markieren";fav.onclick=()=>{s.fav=!s.fav;state[item.name]=s;save();renderList()};
    const hide=document.createElement("button");hide.className="hidebtn";hide.textContent="Ausblenden";hide.title="Aus der zentralen Liste ausblenden";hide.onclick=()=>{const h=settings().hiddenNames;if(!h.includes(item.name))h.push(item.name);save();renderChips();renderList();renderHidden();update()};
