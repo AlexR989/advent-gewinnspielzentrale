@@ -17,7 +17,7 @@ button,.chip{font:inherit;border:1px solid var(--line);border-radius:11px;backgr
 .chips{display:flex;gap:7px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}.chip{white-space:nowrap;font-size:.82rem}.chip.active{background:var(--g);border-color:var(--g);color:#fff}
 h2{font-size:1.05rem;color:var(--g);margin:19px 2px 8px}
 .item{display:grid;grid-template-columns:26px minmax(0,1fr);align-items:start;column-gap:10px;row-gap:9px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
-.item.visited{background:#f0f3f0;border-color:#d8dfd8}.item.visited .info{opacity:.68}.item.visited .name{color:#58665d}.item.visited .actions{opacity:.82}.item.joined{border-color:#b7d4be}
+.item.visited{background:#f0f3f0;border-color:#d8dfd8}.item.visited .info{opacity:.68}.item.visited .name{color:#58665d}.item.visited .actions{opacity:.82}.item.joined{border-color:#b7d4be}.day-progress{grid-column:2;min-width:0;margin-top:1px}.day-progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.day-progress-label{font-size:.76rem;color:var(--muted)}.day-toggle{font-size:.72rem;padding:5px 8px}.day-picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:8px}.day-pick{padding:7px 2px;text-align:center;border-radius:8px;background:#f4f5f1;border:1px solid var(--line);font-size:.75rem;min-width:0}.day-pick.done{background:#dcebe0;border-color:#a9cbb1;color:#205538;font-weight:800}.day-pick:focus-visible{outline:2px solid var(--g2);outline-offset:2px}.day-help{font-size:.7rem;color:var(--muted);margin-top:5px}
 .maincheck{grid-column:1;grid-row:1 / span 2;align-self:center;width:26px;height:26px;border:2px solid #bac5bb;border-radius:50%;display:grid;place-items:center;flex:none;color:white;font-weight:800;cursor:pointer}
 .visited .maincheck{background:var(--g2);border-color:var(--g2)}
 .info{grid-column:2;min-width:0;width:100%;overflow-wrap:anywhere;word-break:normal}.name{font-weight:780;overflow-wrap:anywhere}.kind{font-size:.81rem;color:var(--muted);margin-top:2px}.note{font-size:.76rem;color:#7a817b;margin-top:3px}
@@ -188,12 +188,25 @@ function renderList(){
    const kind=document.createElement("div");kind.className="kind";kind.textContent=item.kind;
    const note=document.createElement("div");note.className="note";note.textContent=item.note+(item.effort?" · "+item.effort:"");
    info.append(name,kind,note);
+   const dayProgress=document.createElement("div");dayProgress.className="day-progress";
+   const dayHead=document.createElement("div");dayHead.className="day-progress-head";
+   const completed=Array.isArray(s.doneDays)?s.doneDays.map(Number).filter(d=>Number.isInteger(d)&&d>=1&&d<=24):[];
+   const dayLabel=document.createElement("span");dayLabel.className="day-progress-label";dayLabel.textContent=`Erledigte Tage: ${completed.length} / 24`;
+   const dayToggle=document.createElement("button");dayToggle.className="day-toggle smallbtn";dayToggle.textContent="Tage abhaken";dayToggle.setAttribute("aria-expanded","false");
+   const dayPicks=document.createElement("div");dayPicks.className="day-picks";dayPicks.hidden=true;
+   for(let d=1;d<=24;d++){
+    const dayBtn=document.createElement("button");dayBtn.type="button";dayBtn.className="day-pick"+(completed.includes(d)?" done":"");dayBtn.textContent=String(d);dayBtn.title=`Adventstag ${d} ${completed.includes(d)?"als erledigt markiert":"als erledigt markieren"}`;dayBtn.setAttribute("aria-pressed",String(completed.includes(d)));
+    dayBtn.onclick=()=>{const days=Array.isArray(s.doneDays)?s.doneDays.map(Number):[];const has=days.includes(d);s.doneDays=has?days.filter(x=>x!==d):[...days,d].sort((a,b)=>a-b);if(!has)s.visited=true;state[item.name]=s;save();renderList();update()};
+    dayPicks.appendChild(dayBtn);
+   }
+   dayToggle.onclick=()=>{dayPicks.hidden=!dayPicks.hidden;dayToggle.textContent=dayPicks.hidden?"Tage abhaken":"Tage verbergen";dayToggle.setAttribute("aria-expanded",String(!dayPicks.hidden))};
+   dayHead.append(dayLabel,dayToggle);const dayHelp=document.createElement("div");dayHelp.className="day-help";dayHelp.textContent="Tippe die Tage an, an denen du bereits mitgemacht hast – auch rückwirkend.";dayProgress.append(dayHead,dayPicks,dayHelp);
    const actions=document.createElement("div");actions.className="actions";
    const fav=document.createElement("button");fav.className="star"+(s.fav?" on":"");fav.textContent=s.fav?"★":"☆";fav.title="Favorit markieren";fav.onclick=()=>{s.fav=!s.fav;state[item.name]=s;save();renderList()};
    const hide=document.createElement("button");hide.className="hidebtn";hide.textContent="Ausblenden";hide.title="Aus der zentralen Liste ausblenden";hide.onclick=()=>{const h=settings().hiddenNames;if(!h.includes(item.name))h.push(item.name);save();renderChips();renderList();renderHidden();update()};
    const join=document.createElement("button");join.className="join";join.textContent=s.joined?"✓ Dabei":"Teilgenommen";join.title="Teilnahme bestätigt umschalten";join.onclick=()=>{s.joined=!s.joined;state[item.name]=s;save();renderList();update()};
    const a=document.createElement("a");a.className="open";a.href=item.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=s.visited?"Erneut öffnen ↗":"Öffnen ↗";a.onclick=()=>{s.visited=true;state[item.name]=s;save();setTimeout(()=>{update();renderList()},0)};
-   actions.append(fav,join,hide,a);card.append(check,info,actions);$("list").appendChild(card);
+   actions.append(fav,join,hide,a);card.append(check,info,dayProgress,actions);$("list").appendChild(card);
   });
  });
  if(!$("list").children.length){let p=document.createElement("p");p.className="foot";p.textContent="Keine passenden Kalender gefunden."; $("list").appendChild(p)}
@@ -201,7 +214,7 @@ function renderList(){
 $("search").addEventListener("input",renderList);
 $("favfilter").onclick=()=>{onlyFav=!onlyFav;$("favfilter").textContent=onlyFav?"★ Alle anzeigen":"★ Favoriten";renderList()};
 $("statusFilter").addEventListener("change",e=>{statusFilter=e.target.value;renderList()});
-$("reset").onclick=()=>{if(confirm("Alle Häkchen und Favoriten zurücksetzen? Ausgeblendete Kalender bleiben ausgeblendet.")){const keep={__appSettings:settings()};state=keep;save();renderList();update()}};
+$("reset").onclick=()=>{if(confirm("Alle Besuchs- und Tageshäkchen, Teilnahmen und Favoriten zurücksetzen? Ausgeblendete Kalender bleiben ausgeblendet.")){const keep={__appSettings:settings()};state=keep;save();renderList();update()}};
 function renderHidden(){
  const names=settings().hiddenNames.filter(n=>entries.some(x=>x.name===n));
  $("hiddenCount").textContent=`${names.length} ausgeblendet`;$("hiddenList").innerHTML="";
@@ -217,7 +230,7 @@ $("exportBackup").addEventListener("click",()=>{
  try{
   const payload={
    format:"advent-gewinnspielzentrale-backup",
-   schemaVersion:2,
+   schemaVersion:3,
    exportedAt:new Date().toISOString(),
    app:"Advents-Gewinnspielzentrale 2026",
    storageKey:KEY,
@@ -238,7 +251,7 @@ $("backupFile").addEventListener("change",async event=>{
  const file=event.target.files&&event.target.files[0]; if(!file)return;
  try{
   const payload=JSON.parse(await file.text());
-  if(payload.format!=="advent-gewinnspielzentrale-backup"||![1,2].includes(payload.schemaVersion)||!payload.state||typeof payload.state!=="object"||Array.isArray(payload.state)){
+  if(payload.format!=="advent-gewinnspielzentrale-backup"||![1,2,3].includes(payload.schemaVersion)||!payload.state||typeof payload.state!=="object"||Array.isArray(payload.state)){
    throw new Error("Ungültiges Backup-Format");
   }
   const ok=confirm("Das Backup ersetzt deine aktuell gespeicherten Kalender, Häkchen, Favoriten und Verwaltungslisten. Fortfahren?");
